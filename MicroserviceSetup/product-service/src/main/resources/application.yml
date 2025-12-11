@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: product-service
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+        username: admin
+        password: admin
+        instance:
+          metadata:
+            user.name: ${spring.security.user.name}
+            user.password: ${spring.security.user.password}
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${server.port}  # Consistent ID based on port
+    prefer-ip-address: false
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+      cors:
+        allowed-origins: '*'
+        allowed-methods: '*'
+  endpoint:
+    health:
+      show-details: always
+    info:
+      env:
+        enabled: true
+  info:
+    app:
+      name: ${spring.application.name}
+      description: Product Service for Microservices Demo
+      version: 1.0.0
+
+# Security Configuration
+  security:
+    user:
+      name: product
+      password: password

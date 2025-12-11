@@ -1,0 +1,54 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: admin-server
+  security:
+    user:
+      name: admin
+      password: admin
+  boot:
+    admin:
+      ui:
+        title: 'Microservices Admin'
+      discovery:
+        enabled: true
+      instance-auth:
+        enabled: true
+        default-user-name: admin
+        default-password: admin
+      metadata-keys-to-sanitize: ".*password$"
+      monitor:
+        default-timeout: 10s
+        per-instance-metadata: true
+      routes:
+        endpoints: env,metrics,dump,jolokia,threaddump,loggers,auditevents,refresh,flyway,liquibase,heapdump,logfile,cloudfoundry-application
+
+# Eureka Client Configuration
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      default-zone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+      cors:
+        allowed-origins: '*'
+        allowed-methods: '*'
+  endpoint:
+    health:
+      show-details: always
+    info:
+      env:
+        enabled: true

@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: user-service
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+        username: admin
+        password: admin
+        instance:
+          name: ${spring.application.name}@${spring.cloud.client.hostname}:${server.port}
+          management-base-url: http://${spring.cloud.client.hostname}:${server.port}
+          service-base-url: http://${spring.cloud.client.hostname}:${server.port}
+          metadata:
+            user.name: admin
+            user.password: admin
+  cloud:
+    client:
+      hostname: localhost
+  security:
+    user:
+      name: admin
+      password: admin
+      roles: ACTUATOR,ADMIN
+
+server:
+  port: 8081
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      default-zone: http://localhost:8761/eureka/
+    healthcheck:
+      enabled: true
+  instance:
+    instance-id: ${spring.application.name}:${server.port}  # Consistent ID based on port
+    appname: user-service
+    app-group-name: USER-SERVICE
+    prefer-ip-address: false
+    hostname: localhost
+    non-secure-port: ${server.port}
+    secure-port-enabled: false
+    status-page-url: http://${eureka.hostname:localhost}:${server.port}/actuator/info
+    health-check-url: http://${eureka.hostname:localhost}:${server.port}/actuator/health
+    home-page-url: http://${eureka.hostname:localhost}:${server.port}/
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+      cors:
+        allowed-origins: '*'
+        allowed-methods: '*'
+  endpoint:
+    health:
+      show-details: always
+      show-components: WHEN_AUTHORIZED
+    info:
+      env:
+        enabled: true
+  info:
+    app:
+      name: ${spring.application.name}
+      description: User Service for Microservices Demo
+      version: 1.0.0
